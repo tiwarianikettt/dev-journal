@@ -2,7 +2,7 @@
 int main(){
     int n;
     printf("Enter the length of the array: ");
-    scanf("%d", &n);\
+    scanf("%d", &n);
 
     int arr[n];
 
