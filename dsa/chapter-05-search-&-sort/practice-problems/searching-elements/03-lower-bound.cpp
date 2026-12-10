@@ -15,7 +15,20 @@ int main(){
     cout << "Enter the key value: ";
     cin >> key;
 
-    for(int i = 0; i < n; i++){
-        
+    int low = 0;
+    int high = n - 1;
+    int ans = n;
+
+    while(low <= high){
+        int mid = (low + high) / 2;
+        if(v[mid] >= key){
+            ans = mid;
+            high = mid - 1;
+        }else{
+            low = mid + 1;
+        }
     }
+
+    cout << "The lower bound for  the given key is: " << ans;
+    return 0;
 }
