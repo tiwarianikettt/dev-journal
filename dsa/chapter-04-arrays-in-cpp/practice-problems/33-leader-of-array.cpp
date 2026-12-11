@@ -5,6 +5,7 @@ The elements in the leader array must appear in the order they appear in the num
 
 #include <iostream>
 #include <vector>
+#include <climits>
 using namespace std;
 
 int main(){
@@ -13,12 +14,18 @@ int main(){
 
     vector<int> ans;
 
-    int i = n - 2;
-    int j = n - 1;
-    while(i < j){
-        if(v[i] > v[j]){
-            j = i;
+    int maximum = INT_MIN;
+    for(int i = n - 1; i >= 0; i--){
+        if(v[i] > maximum){
             ans.push_back(v[i]);
         }
+        maximum = max(maximum, v[i]);
     }
+
+    cout << "The leaders of the given array is: ";
+    for(int i = ans.size() - 1; i >= 0; i--){
+        cout <<  ans[i] << " ";
+    }
+    
+    return 0;
 }
